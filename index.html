@@ -13,6 +13,17 @@
   .pixelated { image-rendering: pixelated; image-rendering: crisp-edges; }
   .hidden { display: none !important; }
 
+ .menu-panel, .inv-window, #creative-grid, .log-box, #admin-players-list {
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+  .menu-panel *, .inv-window * {
+    touch-action: pan-y;
+  }
+  .menu-panel input[type="range"] {
+    touch-action: pan-x;
+  }
+ 
   /* Overlays */
   .full-overlay {
     position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -4050,7 +4061,7 @@ function updatePlayer(dt) {
 
 let lightningFlash = 0;
 function updateDayNightAndWeather(dt) {
-  worldTime = (worldTime + dt / 240) % 1;
+  worldTime = (worldTime + dt / 1200) % 1;
   const sunAng = worldTime * Math.PI * 2;
   const sunY = Math.sin(sunAng), sunX = Math.cos(sunAng);
 
