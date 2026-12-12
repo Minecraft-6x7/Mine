@@ -592,9 +592,8 @@
 <div id="cursor-item">
   <img id="cursor-item-img" class="slot-icon pixelated" style="width:100%;height:100%;">
   <span id="cursor-item-count" class="slot-count"></span>
-</div>
-
-<script>
+       </div>
+       <script>
 "use strict";
 
 // ============================================================================
@@ -604,7 +603,7 @@ const CHUNK_SIZE = 16;
 const CHUNK_HEIGHT = 128;
 const WATER_LEVEL = 42;
 const ADMIN_OFFICIAL_NAME = 'lllluuuuuiiiissss'; // Exatamente 4 letras U
-const ADMIN_KEY_SHA256 = '49956386512051218332f768857d342c57eb2d031522b7d7c0b7422a27d5894f'; // SHA-256 de "luis#admin2026"
+const ADMIN_KEY_SHA256 = '49956386512051218332f768857d342c57eb2d031522b7d7c0b7422a27d5894f';
 
 const isTouchDevice = ('ontouchstart' in window || navigator.maxTouchPoints > 0);
 const SETTINGS = {
@@ -622,7 +621,7 @@ const CREATIVE_MODS_DEFAULT = {
   mineSpeed: 1.0,
   gravity: 1.0,
   jumpBoost: 1.0,
-  mobAI: 'normal', // normal | passive | frozen | hyper
+  mobAI: 'normal',
   instantBreak: false,
   reachExt: false,
   noclipFly: false
@@ -684,8 +683,6 @@ const BLOCKS = {
   21: { name: 'Mesa de Trabalho', solid: true, hard: 1.5, tool: 'axe', drop: 21, cat: 'func', tex: { top: 23, bottom: 7, side: 24 } },
   22: { name: 'Fornalha', solid: true, hard: 2.2, tool: 'pickaxe', drop: 22, cat: 'func', tex: { top: 27, bottom: 27, side: 26, front: 25 } },
   23: { name: 'Lã Branca', solid: true, hard: 0.6, drop: 23, cat: 'build', tex: { all: 28 } },
-
-  // Expanded Blocks (24 - 84)
   24: { name: 'Lava', solid: false, transparent: true, liquid: 'lava', light: 15, cat: 'func', tex: { all: 29 } },
   25: { name: 'Obsidiana', solid: true, hard: 8.5, tool: 'pickaxe', drop: 25, cat: 'build', tex: { all: 30 } },
   26: { name: 'Tijolos de Pedra', solid: true, hard: 1.8, tool: 'pickaxe', drop: 26, cat: 'build', tex: { all: 31 } },
@@ -769,8 +766,6 @@ const ITEMS = {
   116: { name: 'Arco', stack: 1, bow: true, maxDur: 180, cat: 'tools' },
   117: { name: 'Pó de Redstone', stack: 64, placeBlock: 64, cat: 'func' },
   118: { name: 'Barra de Netherita', stack: 64, cat: 'nature' },
-
-  // Buckets, Flint & Steel, Foods & Seeds
   165: { name: 'Balde Vazio', stack: 16, bucket: 'empty', cat: 'func' },
   166: { name: 'Balde de Água', stack: 1, bucket: 'water', cat: 'func' },
   167: { name: 'Balde de Lava', stack: 1, bucket: 'lava', fuel: 30, cat: 'func' },
@@ -789,7 +784,6 @@ const ITEMS = {
   180: { name: 'Bola de Slime', stack: 64, cat: 'nature' }
 };
 
-// Tool Tiers with Durability & Efficiency Hierarchy
 const TIER_DEFS = [
   { key: 'wood',      name: 'Madeira',   baseId: 120, speed: 2.2,  dmg: 3, dur: 60,   color: '#9c7344', mat: 6 },
   { key: 'stone',     name: 'Pedra',     baseId: 124, speed: 4.0,  dmg: 5, dur: 132,  color: '#888888', mat: 4 },
@@ -807,7 +801,6 @@ TIER_DEFS.forEach(t => {
   ITEMS[t.baseId + 3] = { name: `Espada de ${t.name}`,   stack: 1, tool: 'sword',   speed: 1.6,     dmg: t.dmg + 2, maxDur: t.dur, tierColor: t.color, toolKind: 'sword',   cat: 'tools' };
 });
 
-// Armor Tiers: Leather < Gold < Iron < Diamond < Netherite (strictly hierarchical!)
 const ARMOR_TIERS = [
   { key: 'leather',   name: 'Couro',     baseId: 200, def: [1, 3, 2, 1], dur: 80,  color: '#8b5a2b', mat: 114 },
   { key: 'gold',      name: 'Ouro',      baseId: 204, def: [2, 5, 3, 1], dur: 112, color: '#f5d033', mat: 104 },
@@ -826,7 +819,6 @@ ARMOR_TIERS.forEach(a => {
   }
 });
 
-// Spawn Eggs (230 - 245)
 const MOB_TYPES_META = [
   { id: 230, mob: 'pig',        name: 'Ovo de Porco',        c1: '#f09ea7', c2: '#db6371' },
   { id: 231, mob: 'cow',        name: 'Ovo de Vaca',         c1: '#5c4028', c2: '#d9d9d9' },
@@ -856,7 +848,6 @@ function getItemInfo(id) {
   return null;
 }
 
-// Crafting & Smelting Recipes
 const RECIPES = [
   { p: ['5'], out: 6, count: 4 }, { p: ['30'], out: 31, count: 4 },
   { p: ['32'], out: 33, count: 4 }, { p: ['34'], out: 35, count: 4 },
@@ -914,8 +905,9 @@ const SMELT_RECIPES = {
   13: 103, 14: 104, 43: 118, 8: 10, 4: 3, 5: 102, 30: 102, 32: 102,
   110: 111, 112: 113, 174: 175, 176: 177
 };
- // ============================================================================
-// 3. PROCEDURAL 16x16 TEXTURE ATLAS (256x256 = 256 TILES) & ITEM ICONS
+
+// ============================================================================
+// 3. PROCEDURAL 16x16 TEXTURE ATLAS (256x256) & ITEM ICONS
 // ============================================================================
 const atlasCanvas = document.createElement('canvas');
 atlasCanvas.width = 256;
@@ -1066,25 +1058,25 @@ function buildProceduralTextures() {
   tiles[26] = makeTileCanvas(c => c.drawImage(tiles[4], 0, 0));
   tiles[27] = makeTileCanvas(c => drawNoiseTile(c, ['#6c6c6c', '#7a7a7a'], 28));
   tiles[28] = makeTileCanvas(c => drawNoiseTile(c, ['#ececec', '#f7f7f7', '#dfdfdf'], 29));
-  tiles[29] = makeTileCanvas(c => drawNoiseTile(c, ['#ff5500', '#ff8800', '#e63300', '#ffcc33'], 30)); // lava
-  tiles[30] = makeTileCanvas(c => drawNoiseTile(c, ['#171124', '#231936', '#0e0a17', '#32234d'], 31)); // obsidian
-  tiles[31] = makeTileCanvas(c => { // stone bricks
+  tiles[29] = makeTileCanvas(c => drawNoiseTile(c, ['#ff5500', '#ff8800', '#e63300', '#ffcc33'], 30));
+  tiles[30] = makeTileCanvas(c => drawNoiseTile(c, ['#171124', '#231936', '#0e0a17', '#32234d'], 31));
+  tiles[31] = makeTileCanvas(c => {
     drawNoiseTile(c, ['#7c7c7c', '#858585', '#747474'], 32);
     c.fillStyle = '#4f4f4f';
     c.fillRect(0, 7, 16, 1); c.fillRect(0, 15, 16, 1); c.fillRect(7, 0, 1, 8); c.fillRect(15, 8, 1, 8);
   });
-  tiles[32] = makeTileCanvas(c => { // mossy cobble
+  tiles[32] = makeTileCanvas(c => {
     c.drawImage(tiles[4], 0, 0);
     const r = seededRand(34);
     for (let i = 0; i < 40; i++) { c.fillStyle = '#3f7d2c'; c.fillRect(Math.floor(r()*16), Math.floor(r()*16), 2, 1); }
   });
-  tiles[33] = makeTileCanvas(c => { // clay bricks
+  tiles[33] = makeTileCanvas(c => {
     drawNoiseTile(c, ['#9c4a38', '#8a3e2e', '#ad5542'], 35);
     c.fillStyle = '#cfcac2';
     for (let y = 0; y < 16; y += 4) c.fillRect(0, y, 16, 1);
     for (let y = 0; y < 16; y += 4) for (let x = (y % 8 === 0 ? 0 : 4); x < 16; x += 8) c.fillRect(x, y, 1, 4);
   });
-  tiles[34] = makeTileCanvas(c => { // bookshelf
+  tiles[34] = makeTileCanvas(c => {
     c.drawImage(tiles[7], 0, 0);
     c.fillStyle = '#2d1c0d'; c.fillRect(1, 2, 14, 5); c.fillRect(1, 9, 14, 5);
     const cols = ['#b83333', '#337cb8', '#389e48', '#d4b435', '#8748b8'];
@@ -1093,7 +1085,7 @@ function buildProceduralTextures() {
       c.fillStyle = cols[(x + 2) % cols.length]; c.fillRect(x, 9, 2, 5);
     }
   });
-  tiles[35] = makeTileCanvas(c => { // birch log
+  tiles[35] = makeTileCanvas(c => {
     drawNoiseTile(c, ['#e8e5dc', '#dad6cb', '#f2efe6'], 36);
     c.fillStyle = '#2b2b2b';
     c.fillRect(2, 3, 5, 1); c.fillRect(9, 7, 4, 2); c.fillRect(1, 12, 6, 1); c.fillRect(11, 2, 3, 1);
@@ -1105,29 +1097,29 @@ function buildProceduralTextures() {
   tiles[40] = makeTileCanvas(c => drawPlanksTile(c, ['#ba6434', '#ad5a2d', '#c76e3c'], '#783a19', 41));
   tiles[41] = makeTileCanvas(c => drawLogSide(c, '#3d361d', '#544a2a', '#494024', 42));
   tiles[42] = makeTileCanvas(c => drawPlanksTile(c, ['#9c7554', '#916c4d', '#a8805e'], '#61462f', 43));
-  tiles[43] = makeTileCanvas(c => { // spruce leaves
+  tiles[43] = makeTileCanvas(c => {
     const r = seededRand(44);
     for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
       if (r() < 0.2) continue;
       c.fillStyle = r() > 0.5 ? '#204a2b' : '#2a5e37'; c.fillRect(x, y, 1, 1);
     }
   });
-  tiles[44] = makeTileCanvas(c => { // jungle leaves
+  tiles[44] = makeTileCanvas(c => {
     const r = seededRand(45);
     for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
       if (r() < 0.18) continue;
       c.fillStyle = r() > 0.4 ? '#349e1f' : '#247514'; c.fillRect(x, y, 1, 1);
     }
   });
-  tiles[45] = makeTileCanvas(c => { // cactus side
+  tiles[45] = makeTileCanvas(c => {
     drawNoiseTile(c, ['#377d2b', '#418f34', '#2e6b24'], 46);
     c.fillStyle = '#1d4716';
     for (let y = 1; y < 16; y += 3) { c.fillRect(3, y, 1, 1); c.fillRect(11, y + 1, 1, 1); }
   });
   tiles[46] = makeTileCanvas(c => drawNoiseTile(c, ['#479639', '#377d2b'], 47));
   tiles[47] = makeTileCanvas(c => drawNoiseTile(c, ['#d9c98e', '#cfbe82', '#e0d29b'], 48));
-  tiles[48] = makeTileCanvas(c => drawOreTile(c, 49, '#c91414', '#ff4d4d')); // redstone ore
-  tiles[49] = makeTileCanvas(c => drawOreTile(c, 50, '#362930', '#785a6a')); // netherite ore
+  tiles[48] = makeTileCanvas(c => drawOreTile(c, 49, '#c91414', '#ff4d4d'));
+  tiles[49] = makeTileCanvas(c => drawOreTile(c, 50, '#362930', '#785a6a'));
   tiles[50] = makeTileCanvas(c => drawNoiseTile(c, ['#eef7ff', '#ffffff', '#dfeefc'], 51));
   tiles[51] = makeTileCanvas(c => {
     c.drawImage(tiles[2], 0, 0);
@@ -1385,7 +1377,6 @@ const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 1.5, transpare
 const starField = new THREE.Points(starGeo, starMat);
 scene.add(starField);
 
-// 3D Minecraft-style Clouds
 const cloudsGroup = new THREE.Group();
 const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.78 });
 for (let i = 0; i < 24; i++) {
@@ -1395,7 +1386,6 @@ for (let i = 0; i < 24; i++) {
 }
 scene.add(cloudsGroup);
 
-// Rain / Snow Particles
 const rainCount = 450;
 const rainGeo = new THREE.BufferGeometry();
 const rainPos = new Float32Array(rainCount * 3);
@@ -1444,8 +1434,7 @@ function updateCrackStage(stage) {
   }
   crackTex.needsUpdate = true;
 }
-
-// ============================================================================
+        // ============================================================================
 // 6. WORLD NOISE, BIOME ENGINE & INFINITE CHUNK SYSTEM
 // ============================================================================
 class WorldNoise {
@@ -1498,12 +1487,12 @@ const chunks = new Map();
 const modifiedBlocks = new Map();
 const furnaceStates = new Map();
 const chestStates = new Map();
-const liquidMeta = new Map(); // "x,y,z" -> depth 1..4
-const activeLiquids = []; // queue for cellular automata
-const redstoneSources = new Set(); // "x,y,z"
+const liquidMeta = new Map();
+const activeLiquids = [];
+const redstoneSources = new Set();
 const dirtyChunks = new Set();
 let worldTime = 0.26;
-let weatherState = 'clear'; // 'clear' | 'rain' | 'storm'
+let weatherState = 'clear';
 let weatherTimer = 180;
 
 function chunkKey(cx, cz) { return `${cx},${cz}`; }
@@ -1563,7 +1552,7 @@ function getTorchLightAt(wx, wy, wz) {
   return c.getTorchLight(wx - cx * CHUNK_SIZE, wy, wz - cz * CHUNK_SIZE);
 }
 
-function setBlock(wx, wy, wz, id, syncNet = false) {
+function setBlock(wx, wy, wz, id, syncNet = false, skipRedstone = false) {
   if (wy <= 0 || wy >= CHUNK_HEIGHT) return;
   const cx = Math.floor(wx / CHUNK_SIZE), cz = Math.floor(wz / CHUNK_SIZE);
   const c = chunks.get(chunkKey(cx, cz));
@@ -1583,9 +1572,8 @@ function setBlock(wx, wy, wz, id, syncNet = false) {
     if (lz === CHUNK_SIZE - 1) dirtyChunks.add(chunkKey(cx, cz + 1));
     if ((BLOCKS[id]?.light || 0) > 0 || (BLOCKS[old]?.light || 0) > 0) recomputeChunkLightsAround(wx, wy, wz);
   }
-  if (id === 9 || id === 24) scheduleLiquidAround(wx, wy, wz);
-  if (id === 0) scheduleLiquidAround(wx, wy, wz);
-  if ([64,65,66,67,68,69,70,71,55,56,20].includes(id) || [64,65,66,67,68].includes(old)) {
+  if (id === 9 || id === 24 || id === 0) scheduleLiquidAround(wx, wy, wz);
+  if (!skipRedstone && ([64,65,66,67,68,69,70,71,55,56,20].includes(id) || [64,65,66,67,68].includes(old))) {
     updateRedstoneAround(wx, wy, wz);
   }
   if (syncNet && typeof mpState !== 'undefined' && mpState.connected) {
@@ -1601,34 +1589,84 @@ function recomputeChunkLightsAround(wx, wy, wz) {
   }
 }
 
+// Fixed Bucket-Queue Lighting (prevents OOM crash from Lava/Torches across chunk borders)
+const LIGHT_PAD = 15;
+const LIGHT_W = CHUNK_SIZE + LIGHT_PAD * 2;
+const lightTmpBuf = new Uint8Array(LIGHT_W * CHUNK_HEIGHT * LIGHT_W);
+const lightBuckets = Array.from({ length: 16 }, () => []);
+const LIGHT_DIRS = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+
 function computeTorchLightsInChunk(chunk) {
   chunk.light.fill(0);
-  const queue = [];
+  lightTmpBuf.fill(0);
+  for (let i = 1; i <= 15; i++) lightBuckets[i].length = 0;
+
   const baseX = chunk.cx * CHUNK_SIZE, baseZ = chunk.cz * CHUNK_SIZE;
-  for (let dcx = -1; dcx <= 1; dcx++) for (let dcz = -1; dcz <= 1; dcz++) {
-    const nb = chunks.get(chunkKey(chunk.cx + dcx, chunk.cz + dcz));
-    if (!nb) continue;
-    for (let y = 1; y < CHUNK_HEIGHT; y++) for (let lz = 0; lz < CHUNK_SIZE; lz++) for (let lx = 0; lx < CHUNK_SIZE; lx++) {
-      const bl = BLOCKS[nb.get(lx, y, lz)];
-      if (bl && bl.light) queue.push([nb.cx * CHUNK_SIZE + lx, y, nb.cz * CHUNK_SIZE + lz, bl.light]);
+  const minX = baseX - LIGHT_PAD, maxX = baseX + CHUNK_SIZE + LIGHT_PAD - 1;
+  const minZ = baseZ - LIGHT_PAD, maxZ = baseZ + CHUNK_SIZE + LIGHT_PAD - 1;
+
+  for (let dcx = -1; dcx <= 1; dcx++) {
+    for (let dcz = -1; dcz <= 1; dcz++) {
+      const nb = chunks.get(chunkKey(chunk.cx + dcx, chunk.cz + dcz));
+      if (!nb) continue;
+      const nbx = nb.cx * CHUNK_SIZE, nbz = nb.cz * CHUNK_SIZE;
+      for (let y = 1; y < CHUNK_HEIGHT; y++) {
+        for (let lz = 0; lz < CHUNK_SIZE; lz++) {
+          const wz = nbz + lz;
+          if (wz < minZ || wz > maxZ) continue;
+          const tz = wz - minZ;
+          for (let lx = 0; lx < CHUNK_SIZE; lx++) {
+            const bl = BLOCKS[nb.get(lx, y, lz)];
+            if (!bl || !bl.light) continue;
+            const wx = nbx + lx;
+            if (wx < minX || wx > maxX) continue;
+            const tx = wx - minX;
+            const tidx = (y * LIGHT_W + tz) * LIGHT_W + tx;
+            const lvl = bl.light;
+            if (lvl > lightTmpBuf[tidx]) {
+              lightTmpBuf[tidx] = lvl;
+              lightBuckets[lvl].push(tidx);
+            }
+          }
+        }
+      }
     }
   }
-  let head = 0;
-  const dirs = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
-  while (head < queue.length) {
-    const [x, y, z, lvl] = queue[head++];
-    if (lvl <= 0) continue;
-    const lx = x - baseX, lz = z - baseZ;
-    if (lx >= 0 && lx < CHUNK_SIZE && lz >= 0 && lz < CHUNK_SIZE && y >= 0 && y < CHUNK_HEIGHT) {
-      if (chunk.getTorchLight(lx, y, lz) >= lvl) continue;
-      chunk.setTorchLight(lx, y, lz, lvl);
-    } else if (Math.abs(lx - 8) > 22 || Math.abs(lz - 8) > 22) continue;
-    if (lvl > 1) {
-      for (let i = 0; i < 6; i++) {
-        const nx = x + dirs[i][0], ny = y + dirs[i][1], nz = z + dirs[i][2];
-        if (ny < 0 || ny >= CHUNK_HEIGHT) continue;
-        const b = getBlock(nx, ny, nz);
-        if (!BLOCKS[b] || BLOCKS[b].transparent) queue.push([nx, ny, nz, lvl - 1]);
+
+  for (let lvl = 15; lvl >= 2; lvl--) {
+    const q = lightBuckets[lvl];
+    const nextLvl = lvl - 1;
+    for (let i = 0; i < q.length; i++) {
+      const tidx = q[i];
+      if (lightTmpBuf[tidx] > lvl) continue;
+      const tx = tidx % LIGHT_W;
+      const rem = (tidx - tx) / LIGHT_W;
+      const tz = rem % LIGHT_W;
+      const y = (rem - tz) / LIGHT_W;
+
+      for (let d = 0; d < 6; d++) {
+        const ntx = tx + LIGHT_DIRS[d][0];
+        const ny  = y  + LIGHT_DIRS[d][1];
+        const ntz = tz + LIGHT_DIRS[d][2];
+        if (ntx < 0 || ntx >= LIGHT_W || ntz < 0 || ntz >= LIGHT_W || ny <= 0 || ny >= CHUNK_HEIGHT) continue;
+        const nidx = (ny * LIGHT_W + ntz) * LIGHT_W + ntx;
+        if (lightTmpBuf[nidx] >= nextLvl) continue;
+        const b = getBlock(minX + ntx, ny, minZ + ntz);
+        if (!BLOCKS[b] || BLOCKS[b].transparent) {
+          lightTmpBuf[nidx] = nextLvl;
+          if (nextLvl > 1) lightBuckets[nextLvl].push(nidx);
+        }
+      }
+    }
+  }
+
+  for (let y = 1; y < CHUNK_HEIGHT; y++) {
+    for (let lz = 0; lz < CHUNK_SIZE; lz++) {
+      const tz = lz + LIGHT_PAD;
+      for (let lx = 0; lx < CHUNK_SIZE; lx++) {
+        const tx = lx + LIGHT_PAD;
+        const v = lightTmpBuf[(y * LIGHT_W + tz) * LIGHT_W + tx];
+        if (v > 0) chunk.setTorchLight(lx, y, lz, v);
       }
     }
   }
@@ -1661,12 +1699,10 @@ function generateChunk(cx, cz) {
         if (y <= 2 && Math.abs(noiseGen.noise3D(wx * 0.7, y, wz * 0.7)) > 0.22) { chunk.set(lx, y, lz, 11); continue; }
 
         if (y <= surfaceY) {
-          // Deep 3D Caves & Ravines
           if (y > 4 && y < surfaceY - 1) {
             const cave1 = noiseGen.noise3D(wx * 0.052, y * 0.072, wz * 0.052);
             const cave2 = noiseGen.noise3D(wx * 0.08 + 70, y * 0.08, wz * 0.08 + 70);
             if (cave1 > 0.36 || (Math.abs(cave1) < 0.06 && Math.abs(cave2) < 0.07 && y < 48)) {
-              // Deep Lava Lakes below Y=11
               chunk.set(lx, y, lz, y <= 10 ? 24 : 0);
               continue;
             }
@@ -1678,24 +1714,22 @@ function generateChunk(cx, cz) {
           } else if (y >= surfaceY - 3) {
             chunk.set(lx, y, lz, surfaceY < WATER_LEVEL - 1 ? 8 : biome.sub);
           } else {
-            // Underground biome features (Lush moss/glowstone & Dripstone)
             if (lushZone && y < 38 && y > 14 && chunk.get(lx, y + 1, lz) === 0 && Math.random() < 0.25) {
               chunk.set(lx, y, lz, 50); continue;
             }
             if (dripZone && y < 38 && y > 14 && Math.abs(noiseGen.noise3D(wx * 0.4, y * 0.2, wz * 0.4)) > 0.48) {
               chunk.set(lx, y, lz, 51); continue;
             }
-            // Depth-accurate Ores
             const oreR = noiseGen.noise3D(wx * 0.26 + 31, y * 0.26, wz * 0.26 + 17);
             let blk = 3;
-            if (y <= 13 && oreR > 0.62) blk = 43;       // Netherite (ultra rare deep)
-            else if (y <= 18 && oreR > 0.56) blk = 15;  // Diamond
-            else if (y <= 21 && oreR < -0.58) blk = (wx + wz) % 2 === 0 ? 17 : 18; // Ruby / Sapphire
-            else if (y <= 25 && oreR > 0.52) blk = 16;  // Emerald
-            else if (y <= 28 && oreR < -0.51) blk = 42; // Redstone
-            else if (y <= 34 && oreR < -0.46) blk = 14; // Gold
-            else if (y <= 56 && Math.abs(oreR) > 0.42) blk = 13; // Iron
-            else if (y <= 74 && oreR > 0.36) blk = 12;  // Coal
+            if (y <= 13 && oreR > 0.62) blk = 43;
+            else if (y <= 18 && oreR > 0.56) blk = 15;
+            else if (y <= 21 && oreR < -0.58) blk = (wx + wz) % 2 === 0 ? 17 : 18;
+            else if (y <= 25 && oreR > 0.52) blk = 16;
+            else if (y <= 28 && oreR < -0.51) blk = 42;
+            else if (y <= 34 && oreR < -0.46) blk = 14;
+            else if (y <= 56 && Math.abs(oreR) > 0.42) blk = 13;
+            else if (y <= 74 && oreR > 0.36) blk = 12;
             chunk.set(lx, y, lz, blk);
           }
         } else if (y <= WATER_LEVEL) {
@@ -1703,7 +1737,6 @@ function generateChunk(cx, cz) {
         }
       }
 
-      // Surface Flora, Trees, Cacti, Giant Mushrooms & Flowers
       if (surfaceY >= WATER_LEVEL && lx >= 2 && lx <= CHUNK_SIZE - 3 && lz >= 2 && lz <= CHUNK_SIZE - 3) {
         const tr = Math.abs(Math.sin(wx * 12.9898 + wz * 78.233) * 43758.5453) % 1;
         if (tr < biome.treeRate) {
@@ -1731,9 +1764,9 @@ function generateChunk(cx, cz) {
             }
           }
         } else if (surfaceY > WATER_LEVEL && tr > 0.965 && (biome === BIOMES.plains || biome === BIOMES.forest)) {
-          chunk.set(lx, surfaceY + 1, lz, 85); // Wild flower
+          chunk.set(lx, surfaceY + 1, lz, 85);
         } else if (surfaceY === WATER_LEVEL && tr > 0.96 && (biome === BIOMES.swamp || biome === BIOMES.jungle)) {
-          chunk.set(lx, surfaceY + 1, lz, 83); // Sugar cane
+          chunk.set(lx, surfaceY + 1, lz, 83);
         }
       }
     }
@@ -1804,11 +1837,11 @@ function buildChunkMesh(chunk) {
         const id = chunk.get(lx, y, lz);
         if (id === 0) continue;
         const b = BLOCKS[id];
+        if (!b) continue;
         const wx = bx + lx, wz = bz + lz;
         const tl = Math.max(getTorchLightAt(wx, y, wz), b.light || 0);
         const litBase = Math.min(1, Math.max(0.4 + (y / CHUNK_HEIGHT) * 0.6, tl / 14));
 
-        // Custom shapes: Torch / Flower / Sugar Cane / Wheat
         if (b.shape === 'torch') {
           const tile = b.tex.all;
           const tc = tile % 16, tr = Math.floor(tile / 16);
@@ -1984,7 +2017,6 @@ function updateLiquids(dt) {
     const k = `${cell.x},${cell.y},${cell.z}`;
     const depth = liquidMeta.get(k) || 0;
 
-    // Check water + lava contact -> Cobblestone / Obsidian
     const adj = [[1,0,0],[-1,0,0],[0,0,1],[0,0,-1],[0,-1,0]];
     let reacted = false;
     for (const d of adj) {
@@ -1998,7 +2030,6 @@ function updateLiquids(dt) {
     }
     if (reacted) continue;
 
-    // Flow downward
     const below = getBlock(cell.x, cell.y - 1, cell.z);
     if (cell.y > 1 && below === 0) {
       setBlock(cell.x, cell.y - 1, cell.z, cur, true);
@@ -2006,7 +2037,6 @@ function updateLiquids(dt) {
       continue;
     }
 
-    // Flow horizontally if not max spread
     const maxSpread = isWater ? 4 : 2;
     if (below !== cur && depth < maxSpread) {
       for (const d of [[1,0],[-1,0],[0,1],[0,-1]]) {
@@ -2022,26 +2052,19 @@ function updateLiquids(dt) {
 
 function updateRedstoneAround(wx, wy, wz) {
   const visited = new Set();
-  const queue = [];
-  for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++) {
-    queue.push([wx + dx, wy + dy, wz + dz]);
-  }
   const sources = [];
-  // Find nearby power sources (66=redstone torch, 68=lever on)
   for (let dx = -10; dx <= 10; dx++) for (let dy = -4; dy <= 4; dy++) for (let dz = -10; dz <= 10; dz++) {
     const id = getBlock(wx + dx, wy + dy, wz + dz);
     if (id === 66 || id === 68) sources.push([wx + dx, wy + dy, wz + dz]);
   }
 
-  // Turn off nearby wires/lamps first
   for (let dx = -9; dx <= 9; dx++) for (let dy = -3; dy <= 3; dy++) for (let dz = -9; dz <= 9; dz++) {
     const px = wx + dx, py = wy + dy, pz = wz + dz;
     const id = getBlock(px, py, pz);
-    if (id === 65) setBlock(px, py, pz, 64, true);
-    if (id === 70) setBlock(px, py, pz, 69, true);
+    if (id === 65) setBlock(px, py, pz, 64, true, true);
+    if (id === 70) setBlock(px, py, pz, 69, true, true);
   }
 
-  // BFS power propagation
   const pQueue = sources.map(s => [...s, 10]);
   while (pQueue.length > 0) {
     const [x, y, z, pwr] = pQueue.shift();
@@ -2050,19 +2073,18 @@ function updateRedstoneAround(wx, wy, wz) {
     if (visited.has(k)) continue;
     visited.add(k);
 
-    const dirs = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
-    for (const d of dirs) {
-      const nx = x + d[0], ny = y + d[1], nz = z + d[2];
+    for (let i = 0; i < 6; i++) {
+      const nx = x + LIGHT_DIRS[i][0], ny = y + LIGHT_DIRS[i][1], nz = z + LIGHT_DIRS[i][2];
       const nid = getBlock(nx, ny, nz);
       if (nid === 64 || nid === 65) {
-        if (nid === 64) setBlock(nx, ny, nz, 65, true);
+        if (nid === 64) setBlock(nx, ny, nz, 65, true, true);
         pQueue.push([nx, ny, nz, pwr - 1]);
       } else if (nid === 69) {
-        setBlock(nx, ny, nz, 70, true);
+        setBlock(nx, ny, nz, 70, true, true);
       } else if (nid === 55) {
-        setBlock(nx, ny, nz, 56, true);
+        setBlock(nx, ny, nz, 56, true, true);
       } else if (nid === 20) {
-        setBlock(nx, ny, nz, 0, true);
+        setBlock(nx, ny, nz, 0, true, true);
         spawnTNT(nx + 0.5, ny + 0.5, nz + 0.5, 2.2);
         playSound('hiss');
       }
@@ -2110,10 +2132,10 @@ function resetPlayerInventory() {
     player.hotbar[6] = { id: 167, count: 1 };
     player.hotbar[7] = { id: 139, count: 1, dur: 1561 };
   } else {
-    player.hotbar[0] = { id: 120, count: 1, dur: 60 }; // Picareta Madeira
-    player.hotbar[1] = { id: 123, count: 1, dur: 60 }; // Espada Madeira
-    player.hotbar[2] = { id: 19,  count: 8 };          // Tochas
-    player.hotbar[3] = { id: 171, count: 4 };          // Pão
+    player.hotbar[0] = { id: 120, count: 1, dur: 60 };
+    player.hotbar[1] = { id: 123, count: 1, dur: 60 };
+    player.hotbar[2] = { id: 19,  count: 8 };
+    player.hotbar[3] = { id: 171, count: 4 };
   }
 }
 
@@ -2233,7 +2255,7 @@ function updateFurnaces(dt) {
       const fInfo = getItemInfo(f.fuel.id);
       if (fInfo && fInfo.fuel > 0) {
         f.maxFuel = fInfo.fuel; f.fuelLeft = fInfo.fuel;
-        if (f.fuel.id === 167) f.fuel = { id: 165, count: 1 }; // lava bucket leaves empty bucket!
+        if (f.fuel.id === 167) f.fuel = { id: 165, count: 1 };
         else { f.fuel.count--; if (f.fuel.count <= 0) f.fuel = null; }
         if (openInvMode === 'furnace' && currentFurnaceKey === k) renderInvModal();
       }
@@ -2253,20 +2275,28 @@ const droppedItems = [];
 const projectiles = [];
 const activeTNTs = [];
 const mobs = [];
+const dropGeo = new THREE.BoxGeometry(0.32, 0.32, 0.32);
+const dropTexCache = {};
 
 function spawnDroppedItem(x, y, z, id, count = 1) {
   if (!id || !getItemInfo(id)) return;
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(0.32, 0.32, 0.32),
-    new THREE.MeshLambertMaterial({ color: BLOCKS[id] ? 0xffffff : (ITEMS[id]?.tierColor || 0xdddddd) })
-  );
-  if (itemIcons[id]) {
-    const img = new Image(); img.src = itemIcons[id];
-    img.onload = () => {
-      const tx = new THREE.Texture(img); tx.magFilter = THREE.NearestFilter; tx.needsUpdate = true;
-      mesh.material.map = tx; mesh.material.color.setHex(0xffffff); mesh.material.needsUpdate = true;
-    };
+  let mat;
+  if (dropTexCache[id]) {
+    mat = new THREE.MeshLambertMaterial({ map: dropTexCache[id], color: 0xffffff });
+  } else {
+    mat = new THREE.MeshLambertMaterial({ color: BLOCKS[id] ? 0xffffff : (ITEMS[id]?.tierColor || 0xdddddd) });
+    if (itemIcons[id]) {
+      const img = new Image(); img.src = itemIcons[id];
+      img.onload = () => {
+        if (!dropTexCache[id]) {
+          const tx = new THREE.Texture(img); tx.magFilter = THREE.NearestFilter; tx.needsUpdate = true;
+          dropTexCache[id] = tx;
+        }
+        mat.map = dropTexCache[id]; mat.color.setHex(0xffffff); mat.needsUpdate = true;
+      };
+    }
   }
+  const mesh = new THREE.Mesh(dropGeo, mat);
   mesh.position.set(x, y, z); scene.add(mesh);
   droppedItems.push({ x, y, z, vx: (Math.random()-0.5)*2.6, vy: 2.6, vz: (Math.random()-0.5)*2.6, id, count, mesh, age: 0 });
 }
@@ -2282,7 +2312,7 @@ function triggerExplosion(wx, wy, wz, power) {
       if (b !== 0 && b !== 11 && b !== 25) {
         if (b === 20) { setBlock(bx, by, bz, 0, true); spawnTNT(bx + 0.5, by + 0.5, bz + 0.5, 0.35); }
         else {
-          if (Math.random() < 0.22 && BLOCKS[b].drop) spawnDroppedItem(bx+0.5, by+0.5, bz+0.5, BLOCKS[b].drop, 1);
+          if (Math.random() < 0.22 && BLOCKS[b]?.drop) spawnDroppedItem(bx+0.5, by+0.5, bz+0.5, BLOCKS[b].drop, 1);
           setBlock(bx, by, bz, 0, true);
         }
       }
@@ -2322,8 +2352,8 @@ function createMobMesh(type) {
 
   if (type === 'slime') {
     body = box(0.9, 0.9, 0.9, 0x56c73c); body.position.set(0, 0.45, 0);
-    const e1 = box(0.14, 0.14, 0.05, 0x111); e1.position.set(-0.2, 0.55, 0.45);
-    const e2 = box(0.14, 0.14, 0.05, 0x111); e2.position.set(0.2, 0.55, 0.45);
+    const e1 = box(0.14, 0.14, 0.05, 0x111111); e1.position.set(-0.2, 0.55, 0.45);
+    const e2 = box(0.14, 0.14, 0.05, 0x111111); e2.position.set(0.2, 0.55, 0.45);
     g.add(body, e1, e2); return { group: g, head: body, legs: [], arms: [] };
   }
   if (type === 'fish' || type === 'squid') {
@@ -2358,8 +2388,8 @@ function createMobMesh(type) {
     const sc = type === 'chicken' ? 0.55 : (type === 'polarbear' || type === 'camel' ? 1.25 : 1.0);
     body = box(0.62*sc, 0.52*sc, 0.95*sc, cols[0]); body.position.set(0, 0.65*sc, 0);
     head = box(0.46*sc, 0.46*sc, 0.46*sc, cols[1]); head.position.set(0, 0.88*sc, 0.6*sc);
-    const e1 = box(0.08*sc, 0.08*sc, 0.05, 0x111); e1.position.set(-0.12*sc, 0.06*sc, 0.23*sc);
-    const e2 = box(0.08*sc, 0.08*sc, 0.05, 0x111); e2.position.set(0.12*sc, 0.06*sc, 0.23*sc);
+    const e1 = box(0.08*sc, 0.08*sc, 0.05, 0x111111); e1.position.set(-0.12*sc, 0.06*sc, 0.23*sc);
+    const e2 = box(0.08*sc, 0.08*sc, 0.05, 0x111111); e2.position.set(0.12*sc, 0.06*sc, 0.23*sc);
     head.add(e1, e2);
     const mkL = (lx, lz) => { const m = box(0.18*sc, 0.42*sc, 0.18*sc, cols[2]); m.position.set(lx, 0.21*sc, lz); return m; };
     fl = mkL(-0.18*sc, 0.32*sc); fr = mkL(0.18*sc, 0.32*sc);
@@ -2369,9 +2399,9 @@ function createMobMesh(type) {
   if (type === 'creeper') {
     body = box(0.5, 0.85, 0.35, 0x3ba832); body.position.set(0, 0.82, 0);
     head = box(0.5, 0.5, 0.5, 0x45bd3b); head.position.set(0, 1.5, 0);
-    const m = box(0.2, 0.18, 0.05, 0x111); m.position.set(0, -0.1, 0.25);
-    const e1 = box(0.1, 0.1, 0.05, 0x111); e1.position.set(-0.12, 0.06, 0.25);
-    const e2 = box(0.1, 0.1, 0.05, 0x111); e2.position.set(0.12, 0.06, 0.25);
+    const m = box(0.2, 0.18, 0.05, 0x111111); m.position.set(0, -0.1, 0.25);
+    const e1 = box(0.1, 0.1, 0.05, 0x111111); e1.position.set(-0.12, 0.06, 0.25);
+    const e2 = box(0.1, 0.1, 0.05, 0x111111); e2.position.set(0.12, 0.06, 0.25);
     head.add(e1, e2, m);
     const mkL = (lx, lz) => { const l = box(0.2, 0.4, 0.2, 0x33912b); l.position.set(lx, 0.2, lz); return l; };
     fl = mkL(-0.15, 0.2); fr = mkL(0.15, 0.2); bl = mkL(-0.15, -0.2); br = mkL(0.15, -0.2);
@@ -2381,8 +2411,8 @@ function createMobMesh(type) {
   const cH = isSkel ? 0xe5e5e5 : 0x4b873e, cB = isSkel ? 0xd0d0d0 : 0x26829e, cL = isSkel ? 0xc8c8c8 : 0x34348a, w = isSkel ? 0.14 : 0.22;
   body = box(0.5, 0.72, 0.28, cB); body.position.set(0, 1.08, 0);
   head = box(0.46, 0.46, 0.46, cH); head.position.set(0, 1.67, 0);
-  const e1 = box(0.08, 0.08, 0.05, 0x111); e1.position.set(-0.11, 0.04, 0.23);
-  const e2 = box(0.08, 0.08, 0.05, 0x111); e2.position.set(0.11, 0.04, 0.23);
+  const e1 = box(0.08, 0.08, 0.05, 0x111111); e1.position.set(-0.11, 0.04, 0.23);
+  const e2 = box(0.08, 0.08, 0.05, 0x111111); e2.position.set(0.11, 0.04, 0.23);
   head.add(e1, e2);
   fl = box(w, 0.72, w, cL); fl.position.set(-0.14, 0.36, 0);
   fr = box(w, 0.72, w, cL); fr.position.set(0.14, 0.36, 0);
@@ -2570,7 +2600,7 @@ function updateMobsAndEntities(dt) {
     if (pd < 3.2 && it.age > 0.35) { it.x += (player.x - it.x)*dt*8; it.y += (player.y+0.8-it.y)*dt*8; it.z += (player.z-it.z)*dt*8; }
     if (pd < 0.9 && it.age > 0.35) {
       giveItem(it.id, it.count); playSound('pickup');
-      scene.remove(it.mesh); droppedItems.splice(i, 1); continue;
+      scene.remove(it.mesh); it.mesh.material.dispose(); droppedItems.splice(i, 1); continue;
     }
     it.mesh.position.set(it.x, it.y + Math.sin(it.age * 4) * 0.08, it.z);
     it.mesh.rotation.y += dt * 2.4;
@@ -2713,7 +2743,6 @@ function handleRightClick() {
   const held = getHeldItem();
   const info = held ? getItemInfo(held.id) : null;
 
-  // Empty Bucket -> scoop water or lava
   if (info?.bucket === 'empty') {
     const liqHit = raycastVoxel(true);
     if (liqHit && (liqHit.id === 9 || liqHit.id === 24)) {
@@ -2730,7 +2759,6 @@ function handleRightClick() {
 
   const hit = raycastVoxel(false);
 
-  // Interactive Blocks
   if (hit) {
     if (hit.id === 21) { toggleInventory('craft3'); return; }
     if (hit.id === 22) { openFurnace(`${hit.x},${hit.y},${hit.z}`); return; }
@@ -2739,7 +2767,7 @@ function handleRightClick() {
     if (hit.id === 56) { setBlock(hit.x, hit.y, hit.z, 55, true); playSound('click'); return; }
     if (hit.id === 67) { setBlock(hit.x, hit.y, hit.z, 68, true); playSound('click'); return; }
     if (hit.id === 68) { setBlock(hit.x, hit.y, hit.z, 67, true); playSound('click'); return; }
-    if (hit.id === 54) { // Bed -> Sleep & Set Spawn
+    if (hit.id === 54) {
       player.spawnX = hit.x + 0.5; player.spawnY = hit.y + 1; player.spawnZ = hit.z + 0.5;
       showToast('Ponto de Renascimento Definido!');
       if (worldTime > 0.5 || worldTime < 0.05) {
@@ -2757,7 +2785,6 @@ function handleRightClick() {
     }
   }
 
-  // Water / Lava Bucket Placement
   if (hit && (info?.bucket === 'water' || info?.bucket === 'lava')) {
     const liqId = info.bucket === 'water' ? 9 : 24;
     liquidMeta.set(`${hit.prevX},${hit.prevY},${hit.prevZ}`, 0);
@@ -2767,20 +2794,17 @@ function handleRightClick() {
     return;
   }
 
-  // Spawn Eggs
   if (hit && info?.spawnMob) {
     spawnMob(info.spawnMob, hit.prevX + 0.5, hit.prevY + 0.2, hit.prevZ + 0.5);
     playSound('place'); consumeHeld(1); return;
   }
 
-  // Eat Food
   if (info?.food && (player.hunger < player.maxHunger || info.heal)) {
     player.hunger = Math.min(player.maxHunger, player.hunger + info.food);
     player.hp = Math.min(player.maxHp, player.hp + (info.heal || 2));
     consumeHeld(1); playSound('eat'); updateStatusBars(); return;
   }
 
-  // Equip Armor on Right-Click
   if (info && info.armorSlot !== undefined) {
     const cur = player.armor[info.armorSlot];
     player.armor[info.armorSlot] = held;
@@ -2788,7 +2812,6 @@ function handleRightClick() {
     playSound('click'); renderHotbar(); updateStatusBars(); return;
   }
 
-  // Bow
   if (info?.bow) {
     const ok = player.mode === 'creative' || findAndConsumeItem(115);
     if (ok) {
@@ -2799,7 +2822,6 @@ function handleRightClick() {
     return;
   }
 
-  // Place Block or placeBlock item (Redstone/Seeds)
   const placeId = info?.isBlock ? held.id : info?.placeBlock;
   if (hit && placeId && BLOCKS[placeId]) {
     const px = hit.prevX, py = hit.prevY, pz = hit.prevZ;
@@ -2843,8 +2865,8 @@ function damagePlayer(amount, reason = 'Morreu!') {
     document.getElementById('death-reason').textContent = reason;
     document.getElementById('death-overlay').classList.remove('hidden');
   }
- }
- // ============================================================================
+}
+        // ============================================================================
 // 11. SECURITY, CREATIVE MODS & ADMIN PANEL (lllluuuuuiiiissss)
 // ============================================================================
 const adminLogs = [];
@@ -3081,28 +3103,22 @@ function renderSkinPreview() {
   const ctx = c.getContext('2d');
   ctx.clearRect(0, 0, c.width, c.height);
 
-  // Subtle backdrop grid
   ctx.fillStyle = '#252b38';
   ctx.fillRect(0, 0, c.width, c.height);
   ctx.fillStyle = '#333b4d';
   ctx.fillRect(20, 185, 120, 18);
 
   const armW = playerProfile.skinModel === 'slim' ? 14 : 18;
-  // Head
   ctx.fillStyle = playerProfile.skinTone; ctx.fillRect(58, 22, 44, 44);
   ctx.fillStyle = playerProfile.skinHair; ctx.fillRect(58, 22, 44, 14); ctx.fillRect(58, 36, 8, 8); ctx.fillRect(94, 36, 8, 8);
-  // Eyes
   ctx.fillStyle = '#ffffff'; ctx.fillRect(66, 44, 10, 6); ctx.fillRect(84, 44, 10, 6);
   ctx.fillStyle = playerProfile.skinEyes; ctx.fillRect(69, 44, 6, 6); ctx.fillRect(87, 44, 6, 6);
-  // Torso
   ctx.fillStyle = playerProfile.skinShirt; ctx.fillRect(54, 68, 52, 62);
   if (playerProfile.skinModel === 'knight') {
     ctx.strokeStyle = '#d8d8d8'; ctx.lineWidth = 4; ctx.strokeRect(56, 70, 48, 58);
   }
-  // Arms
   ctx.fillStyle = playerProfile.skinShirt; ctx.fillRect(54 - armW, 68, armW, 24); ctx.fillRect(106, 68, armW, 24);
   ctx.fillStyle = playerProfile.skinTone;  ctx.fillRect(54 - armW, 92, armW, 34); ctx.fillRect(106, 92, armW, 34);
-  // Legs
   ctx.fillStyle = playerProfile.skinPants; ctx.fillRect(54, 130, 24, 60); ctx.fillRect(82, 130, 24, 60);
   ctx.fillStyle = '#222222'; ctx.fillRect(54, 178, 24, 12); ctx.fillRect(82, 178, 24, 12);
 }
@@ -3110,7 +3126,7 @@ function renderSkinPreview() {
 // ============================================================================
 // 13. HUD, INVENTORY, CREATIVE CATALOG, FURNACE & CHEST UI
 // ============================================================================
-let openInvMode = null; // null | 'player' | 'craft3' | 'furnace' | 'chest'
+let openInvMode = null;
 let currentFurnaceKey = null;
 let currentChestKey = null;
 let craftGrid = new Array(9).fill(null);
@@ -3533,7 +3549,6 @@ function handleNetMsg(msg, senderId, conn) {
       adminLog(`Jogador entrou: ${rem.name} (${pid})`);
       if (playerProfile.isAdminVerified) renderAdminPanel();
     }
-    // Host-side security validation: reject Survival players pretending to be Creative
     if (mpState.isHost && msg.mode === 'creative' && rem.mode === 'survival') {
       conn.send({ type: 'force_mode', mode: 'survival' });
       adminLog(`Bloqueada tentativa de modo Criativo ilegal por ${rem.name}.`);
@@ -3553,7 +3568,6 @@ function handleNetMsg(msg, senderId, conn) {
 function validatePlayerNameInput() {
   let raw = document.getElementById('player-name-input').value.trim() || 'Explorador';
   if (raw === ADMIN_OFFICIAL_NAME && !playerProfile.isAdminVerified) {
-    // Do NOT grant admin just by typing the name!
     playerProfile.isAdminVerified = false;
   } else if (raw !== ADMIN_OFFICIAL_NAME) {
     playerProfile.isAdminVerified = false;
@@ -3631,7 +3645,7 @@ function copyRoomCode() {
 // ============================================================================
 // 15. MENUS, SETTINGS, INPUTS (PC + CHROMEBOOK + TOUCH) & GAME LIFECYCLE
 // ============================================================================
-let gameState = 'menu'; // 'menu' | 'playing' | 'paused' | 'dead'
+let gameState = 'menu';
 let settingsReturnTarget = 'menu';
 
 function openMenuTab(tab) {
@@ -3694,7 +3708,7 @@ function clearWorldMeshes() {
   }
   chunks.clear(); dirtyChunks.clear();
   for (const m of mobs) scene.remove(m.parts.group); mobs.length = 0;
-  for (const d of droppedItems) scene.remove(d.mesh); droppedItems.length = 0;
+  for (const d of droppedItems) { scene.remove(d.mesh); d.mesh.material.dispose(); } droppedItems.length = 0;
   for (const p of projectiles) scene.remove(p.mesh); projectiles.length = 0;
   for (const t of activeTNTs) scene.remove(t.mesh); activeTNTs.length = 0;
 }
@@ -3781,7 +3795,6 @@ function returnToMenu() {
   updateTouchVisibility();
 }
 
-// Keyboard, Mouse & Touch Listeners
 const keys = {};
 let mouseBreaking = false, lastSpaceTap = 0;
 const touchState = { fwd: false, back: false, left: false, right: false, crouch: false, jump: false, breaking: false };
@@ -3937,7 +3950,6 @@ function updatePlayer(dt) {
   document.getElementById('suffocate-tint').style.display = headSolid ? 'block' : 'none';
   document.getElementById('fire-tint').style.display = (player.fireTimer > 0 && player.mode === 'survival') ? 'block' : 'none';
 
-  // Drowning / Oxygen
   if (player.mode === 'survival') {
     if (headBlock === 9) {
       oxyTimer += dt;
@@ -3950,13 +3962,11 @@ function updatePlayer(dt) {
       player.oxygen = player.maxOxygen; updateStatusBars();
     }
 
-    // Suffocation inside solid blocks
     if (headSolid) {
       suffTimer += dt;
       if (suffTimer > 0.6) { suffTimer = 0; damagePlayer(2, 'Sufocou dentro de um bloco!'); }
     } else suffTimer = 0;
 
-    // Lava & Fire burn damage
     if (inLava) {
       player.fireTimer = 5.0;
       fireTick += dt;
@@ -3971,7 +3981,6 @@ function updatePlayer(dt) {
     }
   }
 
-  // Movement & Gravity
   if (player.flying) {
     player.vy = (jumpPressed ? 8.0 * cJump : (player.crouching ? -8.0 * cJump : 0));
   } else if (inWater || inLava) {
@@ -4056,7 +4065,6 @@ function updateDayNightAndWeather(dt) {
     cloudsGroup.children.forEach(c => { c.position.x += dt * 1.4; if (c.position.x > 110) c.position.x = -110; });
   }
 
-  // Automatic Weather Cycle
   if (SETTINGS.weather && !SETTINGS.lowPerf) {
     weatherTimer -= dt;
     if (weatherTimer <= 0) {
@@ -4155,7 +4163,6 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// Initialize menu terrain backdrop & skin preview
 (function initApp() {
   for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) generateChunk(dx, dz);
   for (const ch of chunks.values()) buildChunkMesh(ch);
